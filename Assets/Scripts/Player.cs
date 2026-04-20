@@ -33,6 +33,8 @@ public class Player : MonoBehaviour
     public AudioClip powerUpSound;
     public AudioClip powerDownSound;
 
+    public GameObject replayButton;
+
     void Start()
     {
         playerSpeed = 6f;
@@ -178,6 +180,11 @@ public class Player : MonoBehaviour
             gameOverText.SetActive(true);
         }
 
+        if (replayButton != null)
+        {
+            replayButton.SetActive(true);
+        }
+
         if (backgroundAudio != null)
         {
             backgroundAudio.Stop();
@@ -186,7 +193,7 @@ public class Player : MonoBehaviour
         Time.timeScale = 0f;
     }
 
-    void RestartGame()
+    public void RestartGame()
     {
         Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
