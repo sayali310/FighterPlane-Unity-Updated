@@ -67,24 +67,34 @@ public class Player : MonoBehaviour
 
     void Movement()
     {
-        horizontalInput = Input.GetAxis("Horizontal");
-        verticalInput = Input.GetAxis("Vertical");
+        horizontalInput = Input.GetAxisRaw("Horizontal");
+        verticalInput = Input.GetAxisRaw("Vertical");
 
-        transform.Translate(new Vector3(horizontalInput, verticalInput, 0) * Time.deltaTime * playerSpeed);
+        Vector3 currentPosition = transform.position;
+
+        float newX = currentPosition.x + horizontalInput * Time.deltaTime * playerSpeed;
+        float newY = currentPosition.y;
+
+        // Only change Y if player is pressing up/down
+        if (verticalInput != 0)
+        {
+            newY += verticalInput * Time.deltaTime * playerSpeed;
+        }
 
         // Wrap horizontally
-        if (transform.position.x > horizontalScreenLimit)
+        if (newX > horizontalScreenLimit)
         {
-            transform.position = new Vector3(-horizontalScreenLimit, transform.position.y, 0);
+            newX = -horizontalScreenLimit;
         }
-        else if (transform.position.x < -horizontalScreenLimit)
+        else if (newX < -horizontalScreenLimit)
         {
-            transform.position = new Vector3(horizontalScreenLimit, transform.position.y, 0);
+            newX = horizontalScreenLimit;
         }
 
-        // Clamp vertically (bottom half only)
-        float clampedY = Mathf.Clamp(transform.position.y, bottomScreenLimit, middleScreenLimit);
-        transform.position = new Vector3(transform.position.x, clampedY, 0);
+        // Clamp vertically
+        newY = Mathf.Clamp(newY, bottomScreenLimit, middleScreenLimit);
+
+        transform.position = new Vector3(newX, newY, 0);
     }
 
     void Shooting()
